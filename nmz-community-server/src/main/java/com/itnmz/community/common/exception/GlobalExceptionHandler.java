@@ -6,9 +6,12 @@ import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.validation.BindException;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 /**
@@ -39,15 +42,46 @@ public class GlobalExceptionHandler {
     }
 
     /**
-     * @Valid 校验失败：只取第一条错误信息，别让用户看一堆 FieldError。
+     * @RequestBody 上的 @Valid 校验失败：只取第一条错误信息，别让用户看一堆 FieldError。
      */
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<Result<Void>> handleValidation(MethodArgumentNotValidException e) {
-        String message = e.getBindingResult().getFieldErrors().stream()
+        return ResponseEntity.badRequest().body(Result.fail(400, firstErrorMessage(e.getBindingResult())));
+    }
+
+    /**
+     * 查询参数（@ModelAttribute + @Valid）校验失败。
+     *
+     * 它可能以 BindException 或 MethodArgumentNotValidException 的形式抛出，
+     * 两个处理器都走同一个 firstErrorMessage，保证提示一致。
+     */
+    @ExceptionHandler(BindException.class)
+    public ResponseEntity<Result<Void>> handleBind(BindException e) {
+        return ResponseEntity.badRequest().body(Result.fail(400, firstErrorMessage(e.getBindingResult())));
+    }
+
+    /**
+     * 只取第一条字段错误。typeMismatch 的默认信息是 Spring 的英文转换异常，
+     * 对用户没有意义，换成“参数格式错误: 字段名”。
+     */
+    private String firstErrorMessage(BindingResult bindingResult) {
+        return bindingResult.getFieldErrors().stream()
                 .findFirst()
-                .map(fe -> fe.getDefaultMessage())
+                .map(fe -> {
+                    String code = fe.getCode();
+                    return code != null && code.startsWith("typeMismatch")
+                            ? "参数格式错误: " + fe.getField()
+                            : fe.getDefaultMessage();
+                })
                 .orElse("参数校验失败");
-        return ResponseEntity.badRequest().body(Result.fail(400, message));
+    }
+
+    /**
+     * 参数类型不匹配，比如 page=abc、postId=xyz。
+     */
+    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    public ResponseEntity<Result<Void>> handleTypeMismatch(MethodArgumentTypeMismatchException e) {
+        return ResponseEntity.badRequest().body(Result.fail(400, "参数格式错误: " + e.getName()));
     }
 
     /**

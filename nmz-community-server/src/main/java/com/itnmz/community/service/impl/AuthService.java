@@ -1,4 +1,4 @@
-package com.itnmz.community.service;
+package com.itnmz.community.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.itnmz.community.common.exception.BusinessException;
@@ -9,6 +9,7 @@ import com.itnmz.community.model.dto.RegisterDTO;
 import com.itnmz.community.model.entity.User;
 import com.itnmz.community.model.vo.LoginVO;
 import com.itnmz.community.model.vo.UserVO;
+import com.itnmz.community.service.SmsService;
 import com.itnmz.community.utils.JwtUtil;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -33,6 +34,9 @@ public class AuthService {
 
     /** SecureRandom 而不是 Math.random：后者是可预测的伪随机，验证码能被推算 */
     private static final SecureRandom RANDOM = new SecureRandom();
+
+    /** 新用户默认头像，后续要换统一改这里 */
+    private static final String DEFAULT_AVATAR = "https://i.ibb.co/hJjpT7nH/20261210170435-240-2.jpg";
 
     private final SmsCodeStore smsCodeStore;
     private final SmsService smsService;
@@ -99,7 +103,7 @@ public class AuthService {
                 .phone(phone)
                 .password(passwordEncoder.encode(dto.getPassword()))
                 .nickname(resolveNickname(dto.getNickname(), phone))
-                .avatar("")
+                .avatar(DEFAULT_AVATAR)
                 .role("USER")
                 .status(1)
                 .build();

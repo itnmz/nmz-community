@@ -1,9 +1,7 @@
 package com.itnmz.community.model.entity;
 
-import com.baomidou.mybatisplus.annotation.IdType;
-import com.baomidou.mybatisplus.annotation.TableField;
-import com.baomidou.mybatisplus.annotation.TableId;
-import com.baomidou.mybatisplus.annotation.TableName;
+import com.baomidou.mybatisplus.annotation.*;
+
 import java.time.LocalDateTime;
 
 import lombok.AllArgsConstructor;
@@ -86,6 +84,8 @@ public class Post {
 
     /**
      * 逻辑删除: 0-未删除, 1-已删除
+     * @TableLogic：在使用BaseMapper、IService 方法以及各类 Wrapper 条件构造器，执行删除、查询、更新时自动生效
      */
+    @TableLogic
     private Integer isDeleted;
 }
