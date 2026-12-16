@@ -358,10 +358,12 @@ function openTopic(topic: Topic) {
   color: #4b3fe4;
 }
 
+//首页右侧公告的日期
 .announcement-date {
   margin: 0 0 7px;
   font-size: 12px;
-  color: #9ca3af;
+  // color: #9ca3af;
+  color: rgb(142 142 147);
 }
 
 .announcement-title {
@@ -470,156 +472,214 @@ function openTopic(topic: Topic) {
   color: #9ca3af;
 }
 
+/** 单条公告详情弹窗 */
 :global(.announcement-detail-overlay) {
-  background-color: rgb(17 24 39 / 25%);
+  //background-color: rgb(17 24 39 / 25%);
+  background-color: rgb(17 24 39 / 35%);
   backdrop-filter: blur(2px);
 }
 
-:global(.announcement-detail-dialog .el-dialog) {
+/** 单个公告详情弹窗（最小 951×575，最大 951×851） */
+:global(.el-dialog.announcement-detail-dialog) {
   position: relative;
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
-  width: 650px;
-  max-width: 90vw;
-  max-height: 85vh;
-  padding: 40px 46px 26px;
+  width: 50vw;            // 占屏幕宽度 50%（1536屏下约为 768px，1920屏下约为 960px）
+  min-width: 560px;       // 防止窗口缩太小时过窄
+  max-width: 951px;       // 大屏上限
+  height: auto;           // 高度由内容自动撑开，去掉 min-height 避免大片留白
+  max-height: 80vh;       // 内容过多时不超过屏幕 80%，内部滚动
+  padding: 28px 32px 24px;
   overflow: hidden;
-  border-radius: 32px;
-  box-shadow: 0 28px 80px rgb(17 24 39 / 22%);
+  border-radius: 20px;
+  box-shadow: 0 24px 60px rgb(17 24 39 / 18%);
 }
 
-:global(.announcement-detail-dialog .el-dialog__header) {
+// :global(.announcement-detail-dialog .el-dialog__header) {
+:global(.el-dialog.announcement-detail-dialog .el-dialog__header) {
   display: none;
 }
 
-:global(.announcement-detail-dialog .el-dialog__body) {
+// :global(.announcement-detail-dialog .el-dialog__body) {
+:global(.el-dialog.announcement-detail-dialog .el-dialog__body) {
   flex: 1;
   min-height: 0;
   padding: 0;
   overflow-y: auto;
 }
 
-:global(.announcement-detail-dialog .el-dialog__footer) {
-  padding: 22px 46px 0;
-  margin: 28px -46px 0;
-  border-top: 1px dashed #e3e5e9;
+
+/**1.2 单条公告弹窗上的阴影线 */
+:global(.el-dialog.announcement-detail-dialog .el-dialog__footer) {
+  // padding: 20px 0 0;
+  // margin: 0;
+  // border-top: none;
+  position: relative;
+  z-index: 1;
+  padding: 16px 32px 0;
+  margin: 16px -32px 0; /* 抵消弹窗左右 32px 内边距，让阴影线贯穿整行 */
+  background: #fff;
+  border-top: 1px solid #f3f4f6;
+  box-shadow: 0 -4px 14px rgb(17 24 39 / 4%); /* 向上扩散的柔和阴影 */
 }
 
-:global(.announcement-detail-dialog .dialog-close-x) {
+//1. 单条公告弹窗的「×」按钮（.dialog-close-x）
+// :global(.announcement-detail-dialog .dialog-close-x) {
+:global(.el-dialog.announcement-detail-dialog .dialog-close-x) {
   position: absolute;
   top: 20px;
   right: 20px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
+  // width: 36px;
+  // height: 36px;
+  width: 32px;
+  height: 32px;
   padding: 0;
-  font-size: 16px;
+  // font-size: 16px;
+  font-size: 15px;
   color: #6b7280;
   cursor: pointer;
-  background: #fff;
+  // background: #fff;
+  background: rgb(235 235 235);
   border: none;
   border-radius: 50%;
-  box-shadow: 0 4px 14px rgb(17 24 39 / 14%);
+  // box-shadow: 0 4px 14px rgb(235 235 235);//单条公告弹窗「×」按钮阴影
   transition: background 0.2s, color 0.2s;
 }
 
-:global(.announcement-detail-dialog .dialog-close-x:hover) {
+//1.1 鼠标放在按钮上的颜色
+// :global(.announcement-detail-dialog .dialog-close-x:hover) {
+:global(.el-dialog.announcement-detail-dialog .dialog-close-x:hover) {
   color: #111827;
-  background: #f5f6f8;
+  // background: #f5f6f8;
+  background: rgb(223 223 223);
 }
 
-:global(.announcement-detail-dialog .dialog-title) {
-  padding-right: 48px;
-  margin: 0 0 14px;
-  font-size: 27px;
+// :global(.announcement-detail-dialog .dialog-title) {
+:global(.el-dialog.announcement-detail-dialog .dialog-title) {
+  // padding-right: 48px;
+  padding-right: 40px;
+  // margin: 0 0 14px;
+  margin: 0 0 10px;
+  // font-size: 27px;
+  font-size: 20px;
   font-weight: 700;
   line-height: 1.4;
   color: #111827;
 }
 
-:global(.announcement-detail-dialog .dialog-date) {
-  margin: 0 0 30px;
-  font-size: 14px;
-  color: #9ca3af;
+//单条公告详情弹窗里的日期（.dialog-date）
+// :global(.announcement-detail-dialog .dialog-date) {
+:global(.el-dialog.announcement-detail-dialog .dialog-date) {
+  // margin: 0 0 30px;
+  margin: 0 0 20px;
+  // font-size: 14px;
+  font-size: 13px;
+  // color: #9ca3af;
+  color: rgb(142 142 147);
 }
 
-:global(.announcement-detail-dialog .dialog-content) {
+// :global(.announcement-detail-dialog .dialog-content) {
+:global(.el-dialog.announcement-detail-dialog .dialog-content) {
   margin: 0;
-  font-size: 16px;
-  line-height: 1.95;
+  // font-size: 16px;
+  font-size: 14px;
+  // line-height: 1.95;
+  line-height: 1.85;
   color: #374151;
   white-space: pre-line;
 }
 
-:global(.announcement-detail-dialog .dialog-footer) {
+// :global(.announcement-detail-dialog .dialog-footer) {
+:global(.el-dialog.announcement-detail-dialog .dialog-footer) {
   display: flex;
   justify-content: flex-end;
 }
 
-:global(.announcement-detail-dialog .dialog-close-btn.el-button) {
-  height: 44px;
-  padding: 0 28px;
-  font-size: 14px;
+//2.单条公告弹窗「关闭」按钮
+//{按钮总宽度} = {左内边距} + {文字宽度} + {右内边距}
+// :global(.announcement-detail-dialog .dialog-close-btn.el-button) {
+:global(.el-dialog.announcement-detail-dialog .dialog-close-btn.el-button) {
+  height: 40px;     // 原 44px -> 40px
+  padding: 0 18px;  // 内边距 原 28px -> 18px
+  font-size: 16px;  // 原 13px -> 16px
+  font-weight: 400; // 原 500 -> 400 字体不加粗
   color: #374151;
-  background: #f2f3f5;
+  background: rgb(235 235 235);
   border: none;
   border-radius: 999px;
-  box-shadow: 0 6px 18px rgb(17 24 39 / 14%);
+  // box-shadow: 0 6px 18px rgb(235 235 235);
+  transition: background 0.2s, color 0.2s;
 }
-
-:global(.announcement-detail-dialog .dialog-close-btn.el-button:hover) {
+//2.1 鼠标放在按钮上的颜色
+:global(.el-dialog.announcement-detail-dialog .dialog-close-btn.el-button:hover),
+:global(.el-dialog.announcement-detail-dialog .dialog-close-btn.el-button:focus) {
   color: #111827;
-  background: #e9ebef;
+  background: rgb(223 223 223);
 }
 
+
+/** 全部公告弹窗栏 */
 :global(.all-announcement-overlay) {
-  background-color: rgb(17 24 39 / 25%);
+  // background-color: rgb(17 24 39 / 25%);
+  background-color: rgb(17 24 39 / 35%);
   backdrop-filter: blur(2px);
 }
 
-:global(.all-announcement-dialog .el-dialog) {
+/** 全部公告弹窗（固定 1475×851） */
+// :global(.all-announcement-dialog .el-dialog) {
+:global(.el-dialog.all-announcement-dialog) {
   position: relative;
   box-sizing: border-box;
-  width: 760px;
-  height: 766px;
-  max-width: calc(100vw - 32px);
-  max-height: calc(100vh - 32px);
+  width: 77vw;            // 占屏幕宽度 77%（1536屏下约为 1180px，1920屏下约为 1478px）
+  max-width: 1475px;
+  height: 85vh;           // 占屏幕高度 85%（1536×790屏下约为 670px）
+  max-height: 851px;
   padding: 0;
   overflow: hidden;
-  border-radius: 32px;
-  box-shadow: 0 28px 80px rgb(17 24 39 / 22%);
+  border-radius: 20px;
+  box-shadow: 0 24px 60px rgb(17 24 39 / 18%);
 }
 
-:global(.all-announcement-dialog .el-dialog__header) {
+// :global(.all-announcement-dialog .el-dialog__header) {
+:global(.el-dialog.all-announcement-dialog .el-dialog__header) {
   display: none;
 }
 
-:global(.all-announcement-dialog .el-dialog__body) {
+// :global(.all-announcement-dialog .el-dialog__body) {
+:global(.el-dialog.all-announcement-dialog .el-dialog__body) {
   height: 100%;
   padding: 0;
   overflow: hidden;
 }
 
-:global(.all-announcement-dialog .all-modal) {
+// :global(.all-announcement-dialog .all-modal) {
+:global(.el-dialog.all-announcement-dialog .all-modal) {
   display: flex;
   flex-direction: column;
   height: 100%;
   min-height: 0;
 }
 
-:global(.all-announcement-dialog .all-modal-header) {
+// :global(.all-announcement-dialog .all-modal-header) {
+:global(.el-dialog.all-announcement-dialog .all-modal-header) {
   flex: 0 0 auto;
-  padding: 30px 32px 18px;
+  // padding: 30px 32px 18px;
+  padding: 24px 28px 14px;
   margin: 0;
-  font-size: 28px;
+  // font-size: 28px;
+  font-size: 20px;
   font-weight: 700;
   color: #111827;
 }
 
-:global(.all-announcement-dialog .all-close-x) {
+
+//3. 全部公告弹窗「×」按钮
+// :global(.all-announcement-dialog .all-close-x) {
+:global(.el-dialog.all-announcement-dialog .all-close-x) {
   position: absolute;
   top: 20px;
   right: 20px;
@@ -627,43 +687,58 @@ function openTopic(topic: Topic) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 38px;
+  // width: 38px;
+  // height: 38px;
+  width: 32px;
+  height: 32px;
   padding: 0;
-  font-size: 18px;
+  // font-size: 18px;
+  font-size: 15px;
   color: #6b7280;
   cursor: pointer;
-  background: #f4f5f7;
+  // background: #f4f5f7;
+  background: rgb(235 235 235);
   border: none;
   border-radius: 50%;
-  box-shadow: 0 6px 18px rgb(17 24 39 / 16%);
+  // box-shadow: 0 6px 18px rgb(235 235 235);
+  transition: background 0.2s, color 0.2s;
 }
-
-:global(.all-announcement-dialog .all-close-x:hover) {
+//3.1 鼠标放在按钮上的颜色
+// :global(.all-announcement-dialog .all-close-x:hover) {
+:global(.el-dialog.all-announcement-dialog .all-close-x:hover) {
   color: #111827;
-  background: #e9ebef;
+  // background: #e9ebef;
+  background: rgb(223 223 223);
 }
 
-:global(.all-announcement-dialog .all-modal-body) {
+// :global(.all-announcement-dialog .all-modal-body) {
+:global(.el-dialog.all-announcement-dialog .all-modal-body) {
   display: grid;
   flex: 1;
-  grid-template-columns: 330px minmax(0, 1fr);
+  // grid-template-columns: 330px minmax(0, 1fr);
+  grid-template-columns: 260px minmax(0, 1fr);
   min-height: 0;
-  padding: 0 32px;
+  // padding: 0 32px;
+  padding: 0 28px;
 }
 
-:global(.all-announcement-dialog .all-list-pane) {
-  padding: 8px 24px 20px 0;
+// :global(.all-announcement-dialog .all-list-pane) {
+:global(.el-dialog.all-announcement-dialog .all-list-pane) {
+  // padding: 8px 24px 20px 0;
+  padding: 4px 18px 16px 0;
   overflow-y: auto;
   border-right: 1px solid #eef0f3;
 }
 
-:global(.all-announcement-dialog .all-list-item) {
+// :global(.all-announcement-dialog .all-list-item) {
+:global(.el-dialog.all-announcement-dialog .all-list-item) {
   position: relative;
   display: block;
   width: 100%;
-  padding: 14px 34px 14px 16px;
-  margin-bottom: 10px;
+  // padding: 14px 34px 14px 16px;
+  padding: 12px 28px 12px 14px;
+  // margin-bottom: 10px;
+  margin-bottom: 8px;
   font-family: inherit;
   text-align: left;
   cursor: pointer;
@@ -673,97 +748,150 @@ function openTopic(topic: Topic) {
   transition: background 0.2s;
 }
 
-:global(.all-announcement-dialog .all-list-item:hover) {
-  background: #f7f8fa;
+// 鼠标悬停在未选中公告上：245, 245, 245
+// :global(.all-announcement-dialog .all-list-item:hover) {
+:global(.el-dialog.all-announcement-dialog .all-list-item:hover) {
+  // background: #f7f8fa;
+  background: rgb(245 245 245);
 }
 
-:global(.all-announcement-dialog .all-list-item.active) {
-  background: #f3f4f6;
+
+// :global(.el-dialog.all-announcement-dialog .all-list-item.active) {
+//   // background: #f3f4f6;
+//   background: #f0f2f5;
+// }
+// 鼠标点击选中后的当前公告（含悬停在当前项上）：235, 235, 235
+:global(.el-dialog.all-announcement-dialog .all-list-item.active),
+:global(.el-dialog.all-announcement-dialog .all-list-item.active:hover) {
+  background: rgb(235 235 235);
 }
 
-:global(.all-announcement-dialog .all-item-title) {
+// :global(.all-announcement-dialog .all-item-title) {
+:global(.el-dialog.all-announcement-dialog .all-item-title) {
   display: -webkit-box;
   overflow: hidden;
-  font-size: 14px;
+  // font-size: 14px;
+  font-size: 13px;
   font-weight: 500;
-  line-height: 1.55;
+  // line-height: 1.55;
+  line-height: 1.5;
   color: #374151;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
 }
 
-:global(.all-announcement-dialog .all-list-item.active .all-item-title) {
+// :global(.all-announcement-dialog .all-list-item.active .all-item-title) {
+:global(.el-dialog.all-announcement-dialog .all-list-item.active .all-item-title) {
   font-weight: 600;
   color: #111827;
 }
 
-:global(.all-announcement-dialog .all-item-date) {
+//全部公告弹窗左侧列表里的日期（.all-item-date）
+// :global(.all-announcement-dialog .all-item-date) {
+:global(.el-dialog.all-announcement-dialog .all-item-date) {
   display: block;
-  margin-top: 8px;
+  // margin-top: 8px;
+  margin-top: 6px;
   font-size: 12px;
-  color: #9ca3af;
+  // color: #9ca3af;
+  color: rgb(142 142 147);
 }
 
-:global(.all-announcement-dialog .all-item-dot) {
+// :global(.all-announcement-dialog .all-item-dot) {
+:global(.el-dialog.all-announcement-dialog .all-item-dot) {
   position: absolute;
-  top: 18px;
-  right: 14px;
-  width: 8px;
-  height: 8px;
-  background: #2f6fed;
+  // top: 18px;
+  // right: 14px;
+  // width: 8px;
+  // height: 8px;
+  // background: #2f6fed;
+  top: 16px;
+  right: 12px;
+  width: 7px;
+  height: 7px;
+  background: #1677ff;
   border-radius: 50%;
-  box-shadow: 0 0 0 3px rgb(47 111 237 / 10%);
+  // box-shadow: 0 0 0 3px rgb(47 111 237 / 10%);
 }
 
-:global(.all-announcement-dialog .all-detail-pane) {
-  padding: 8px 8px 24px 36px;
+// :global(.all-announcement-dialog .all-detail-pane) {
+:global(.el-dialog.all-announcement-dialog .all-detail-pane) {
+  // padding: 8px 8px 24px 36px;
+  padding: 4px 4px 16px 28px;
   overflow-y: auto;
 }
 
-:global(.all-announcement-dialog .all-detail-title) {
-  margin: 0 0 12px;
-  font-size: 28px;
+// :global(.all-announcement-dialog .all-detail-title) {
+:global(.el-dialog.all-announcement-dialog .all-detail-title) {
+  // margin: 0 0 12px;
+  margin: 0 0 10px;
+  // font-size: 28px;
+  font-size: 20px;
   font-weight: 700;
-  line-height: 1.45;
+  // line-height: 1.45;
+  line-height: 1.4;
   color: #111827;
 }
 
-:global(.all-announcement-dialog .all-detail-date) {
-  margin: 0 0 30px;
+//全部公告弹窗右侧详情里的日期（.all-detail-date）
+// :global(.all-announcement-dialog .all-detail-date) {
+:global(.el-dialog.all-announcement-dialog .all-detail-date) {
+  // margin: 0 0 30px;
+  margin: 0 0 20px;
   font-size: 13px;
-  color: #9ca3af;
+  // color: #9ca3af;
+  color: rgb(142 142 147);
 }
 
-:global(.all-announcement-dialog .all-detail-content) {
+// :global(.all-announcement-dialog .all-detail-content) {
+:global(.el-dialog.all-announcement-dialog .all-detail-content) {
   margin: 0;
-  font-size: 16px;
-  line-height: 1.95;
+  // font-size: 16px;
+  // line-height: 1.95;
+  font-size: 14px;
+  line-height: 1.85;
   color: #374151;
   white-space: pre-line;
 }
 
-:global(.all-announcement-dialog .all-modal-footer) {
+/** 全部公告弹窗下方的阴影线 */
+// :global(.all-announcement-dialog .all-modal-footer) {
+:global(.el-dialog.all-announcement-dialog .all-modal-footer) {
+  // display: flex;
+  // flex: 0 0 auto;
+  // justify-content: flex-end;
+  // padding: 12px 28px 20px;
+  // border-top: none;
+  position: relative;
+  z-index: 1;
   display: flex;
   flex: 0 0 auto;
   justify-content: flex-end;
-  padding: 18px 32px 24px;
-  border-top: 1px solid #f0f1f4;
+  padding: 16px 28px 20px;
+  background: #fff;
+  border-top: 1px solid #f3f4f6;
+  box-shadow: 0 -4px 14px rgb(17 24 39 / 4%); /* 与单条公告保持一致的向上阴影 */
 }
 
-:global(.all-announcement-dialog .all-know-btn.el-button) {
-  height: 44px;
-  padding: 0 28px;
-  font-size: 14px;
-  font-weight: 500;
+// 全部公告弹窗的「知道了」按钮
+// {按钮总宽度} = {左内边距} + {文字宽度} + {右内边距}
+:global(.el-dialog.all-announcement-dialog .all-know-btn.el-button) {
+  height: 40px;     // 原 44px -> 40px
+  padding: 0 18px;  // 内边距 原 28px -> 18px
+  font-size: 16px;  // 原 13px -> 16px
+  font-weight: 400; // 原 500 -> 400 字体不加粗
   color: #fff;
-  background: #2f6fed;
+  // background: #2f6fed;
+  background: #1677ff;
   border: none;
   border-radius: 999px;
-  box-shadow: 0 8px 20px rgb(17 24 39 / 18%);
+  // box-shadow: 0 8px 20px rgb(17 24 39 / 18%);
 }
 
-:global(.all-announcement-dialog .all-know-btn.el-button:hover) {
-  background: #1f5ed6;
+// :global(.all-announcement-dialog .all-know-btn.el-button:hover) {
+:global(.el-dialog.all-announcement-dialog .all-know-btn.el-button:hover) {
+  // background: #1f5ed6;
+  background: #0958d9;
 }
 
 @media (max-width: 900px) {
